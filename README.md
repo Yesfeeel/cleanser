@@ -1,14 +1,14 @@
-![alt_tag](https://raw.githubusercontent.com/apasccon/SearchTextField/master/Example/SearchTextField/SearchTextField.png)
+![alt_tag](https://raw.githubusercontent.com/apasccon/OcrKing/master/Example/OcrKing/OcrKing.png)
 
-# SearchTextField
+# OcrKing
 
-[![Version](https://img.shields.io/cocoapods/v/SearchTextField.svg?style=flat)](http://cocoapods.org/pods/SearchTextField)
-[![License](https://img.shields.io/cocoapods/l/SearchTextField.svg?style=flat)](http://cocoapods.org/pods/SearchTextField)
-[![Platform](https://img.shields.io/cocoapods/p/SearchTextField.svg?style=flat)](http://cocoapods.org/pods/SearchTextField)
+[![Version](https://img.shields.io/cocoapods/v/OcrKing.svg?style=flat)](http://cocoapods.org/pods/OcrKing)
+[![License](https://img.shields.io/cocoapods/l/OcrKing.svg?style=flat)](http://cocoapods.org/pods/OcrKing)
+[![Platform](https://img.shields.io/cocoapods/p/OcrKing.svg?style=flat)](http://cocoapods.org/pods/OcrKing)
 
 ## Overview
 
-**SearchTextField** is a subclass of UITextField, written in Swift that makes really easy the ability to show an autocomplete suggestions list.   
+**OcrKing** is a subclass of UITextField, written in Swift that makes really easy the ability to show an autocomplete suggestions list.   
 You can decide wether to show the list as soon as the field is focused or when the user starts typing.   
 You can also detects when the user stops typing, very useful when you can get a suggestion list from a remote server.   
 
@@ -16,7 +16,7 @@ You can also detects when the user stops typing, very useful when you can get a 
 Now you can make suggestions "inline", showing the first matched result as the placeholder (instead of the results list) and selecting it when the user touches the enter key.
 
 ------   
-![alt_tag](https://raw.githubusercontent.com/apasccon/SearchTextField/master/Example/SearchTextField/SearchTextField_Demo.gif)
+![alt_tag](https://raw.githubusercontent.com/apasccon/OcrKing/master/Example/OcrKing/OcrKing_Demo.gif)
 
 ## Requirements
 
@@ -24,121 +24,121 @@ Now you can make suggestions "inline", showing the first matched result as the p
 
 ## Installation
 
-SearchTextField is available through [CocoaPods](http://cocoapods.org). To install
+OcrKing is available through [CocoaPods](http://cocoapods.org). To install
 it, simply add the following line to your Podfile:
 
 ```swift
 use_frameworks!
 
-pod "SearchTextField"
+pod "OcrKing"
 ```
 
 ### Manual installation
 
-Just import SearchTextField.swift into your project
+Just import OcrKing.swift into your project
 
 ## Usage
 
 ### You can use it in the simplest way...
 
 ```swift
-import SearchTextField
+import OcrKing
 
 // Connect your IBOutlet...
-@IBOutlet weak var mySearchTextField: SearchTextField!
+@IBOutlet weak var myOcrKing: OcrKing!
 
 // ...or create it manually
-let mySearchTextField = SearchTextField(frame: CGRectMake(10, 100, 200, 40))
+let myOcrKing = OcrKing(frame: CGRectMake(10, 100, 200, 40))
 
 // Set the array of strings you want to suggest
-mySearchTextField.filterStrings(["Red", "Blue", "Yellow"])
+myOcrKing.filterStrings(["Red", "Blue", "Yellow"])
 ```
 ### ...or you can customize it as you want
 
 ```swift
 // Show also a subtitle and an image for each suggestion:
 
-let item1 = SearchTextFieldItem(title: "Blue", subtitle: "Color", image: UIImage(named: "icon_blue"))
-let item2 = SearchTextFieldItem(title: "Red", subtitle: "Color", image: UIImage(named: "icon_red"))
-let item3 = SearchTextFieldItem(title: "Yellow", subtitle: "Color", image: UIImage(named: "icon_yellow"))
-mySearchTextField.filterItems([item1, item2, item3])
+let item1 = OcrKingItem(title: "Blue", subtitle: "Color", image: UIImage(named: "icon_blue"))
+let item2 = OcrKingItem(title: "Red", subtitle: "Color", image: UIImage(named: "icon_red"))
+let item3 = OcrKingItem(title: "Yellow", subtitle: "Color", image: UIImage(named: "icon_yellow"))
+myOcrKing.filterItems([item1, item2, item3])
 
-// Set a visual theme (SearchTextFieldTheme). By default it's the light theme
-mySearchTextField.theme = SearchTextFieldTheme.darkTheme()
+// Set a visual theme (OcrKingTheme). By default it's the light theme
+myOcrKing.theme = OcrKingTheme.darkTheme()
 
 // Modify current theme properties
-mySearchTextField.theme.font = UIFont.systemFontOfSize(12)
-mySearchTextField.theme.bgColor = UIColor (red: 0.9, green: 0.9, blue: 0.9, alpha: 0.3)
-mySearchTextField.theme.borderColor = UIColor (red: 0.9, green: 0.9, blue: 0.9, alpha: 1)
-mySearchTextField.theme.separatorColor = UIColor (red: 0.9, green: 0.9, blue: 0.9, alpha: 0.5)
-mySearchTextField.theme.cellHeight = 50
+myOcrKing.theme.font = UIFont.systemFontOfSize(12)
+myOcrKing.theme.bgColor = UIColor (red: 0.9, green: 0.9, blue: 0.9, alpha: 0.3)
+myOcrKing.theme.borderColor = UIColor (red: 0.9, green: 0.9, blue: 0.9, alpha: 1)
+myOcrKing.theme.separatorColor = UIColor (red: 0.9, green: 0.9, blue: 0.9, alpha: 0.5)
+myOcrKing.theme.cellHeight = 50
 
 // Set specific comparision options - Default: .caseInsensitive
-mySearchTextField.comparisonOptions = [.caseInsensitive]
+myOcrKing.comparisonOptions = [.caseInsensitive]
 
 // Set the max number of results. By default it's not limited
-mySearchTextField.maxNumberOfResults = 5
+myOcrKing.maxNumberOfResults = 5
 
 // You can also limit the max height of the results list
-mySearchTextField.maxResultsListHeight = 200
+myOcrKing.maxResultsListHeight = 200
 
 // Customize the way it highlights the search string. By default it bolds the string
-mySearchTextField.highlightAttributes = [NSBackgroundColorAttributeName: UIColor.yellowColor(), NSFontAttributeName:UIFont.boldSystemFontOfSize(12)]
+myOcrKing.highlightAttributes = [NSBackgroundColorAttributeName: UIColor.yellowColor(), NSFontAttributeName:UIFont.boldSystemFontOfSize(12)]
 
 // Handle what happens when the user picks an item. By default the title is set to the text field
-mySearchTextField.itemSelectionHandler = {item, itemPosition in
-    mySearchTextField.text = item.title
+myOcrKing.itemSelectionHandler = {item, itemPosition in
+    myOcrKing.text = item.title
 }
 
 // You can force the results list to support RTL languages - Default: false
-mySearchTextField.forceRightToLeft = true
+myOcrKing.forceRightToLeft = true
 
 // Show the list of results as soon as the user makes focus - Default: false
-mySearchTextField.startVisible = true
+myOcrKing.startVisible = true
 
 // ...or show the list of results even without user's interaction as soon as created - Default: false
-mySearchTextField.startVisibleWithoutInteraction = true
+myOcrKing.startVisibleWithoutInteraction = true
 
 // Start filtering after an specific number of characters - Default: 0
-mySearchTextField.minCharactersNumberToStartFiltering = 3
+myOcrKing.minCharactersNumberToStartFiltering = 3
 
 // Force to show the results list without filtering (but highlighting)
-mySearchTextField.forceNoFiltering = true
+myOcrKing.forceNoFiltering = true
 
 // Explicitly hide the results list
-mySearchTextField.hideResultsList()
+myOcrKing.hideResultsList()
 
 /**
 * Update data source when the user stops typing.
 * It's useful when you want to retrieve results from a remote server while typing
 * (but only when the user stops doing it)
 **/
-mySearchTextField.userStoppedTypingHandler = {
-    if let criteria = self.mySearchTextField.text {
+myOcrKing.userStoppedTypingHandler = {
+    if let criteria = self.myOcrKing.text {
         if criteria.characters.count > 1 {
 
             // Show the loading indicator
-            self.mySearchTextField.showLoadingIndicator()
+            self.myOcrKing.showLoadingIndicator()
 
             self.searchMoreItemsInBackground(criteria) { results in
                 // Set new items to filter
-                self.mySearchTextField.filterItems(results)
+                self.myOcrKing.filterItems(results)
 
                 // Hide loading indicator
-                self.mySearchTextField.stopLoadingIndicator()
+                self.myOcrKing.stopLoadingIndicator()
             }
         }
     }
 }
 
 // Handle item selection - Default behaviour: item title set to the text field
-mySearchTextField.itemSelectionHandler = { filteredResults, itemPosition in
+myOcrKing.itemSelectionHandler = { filteredResults, itemPosition in
     // Just in case you need the item position
     let item = filteredResults[itemPosition]
     print("Item at position \(itemPosition): \(item.title)")
 
     // Do whatever you want with the picked item
-    self.mySearchTextField.text = item.title
+    self.myOcrKing.text = item.title
 }
 
 // Define a results list header - Default: nothing
@@ -147,7 +147,7 @@ header.backgroundColor = UIColor.lightGray.withAlphaComponent(0.3)
 header.textAlignment = .center
 header.font = UIFont.systemFont(ofSize: 14)
 header.text = "Pick your option"
-mySearchTextField.resultsListHeader = header
+myOcrKing.resultsListHeader = header
 
 
 
@@ -157,10 +157,10 @@ mySearchTextField.resultsListHeader = header
 
 ```swift
 // Set the array of strings you want to suggest
-mySearchTextField.filterStrings(["Red", "Blue", "Yellow"])
+myOcrKing.filterStrings(["Red", "Blue", "Yellow"])
 
 // Then set the inline mode in true
-mySearchTextField.inlineMode = true
+myOcrKing.inlineMode = true
 ```
 
 ### New feature: autocomplete from, for example, a list of email domains
@@ -191,4 +191,4 @@ Alejandro Pasccon, apasccon@gmail.com
 
 ## License
 
-SearchTextField is available under the MIT license. See the LICENSE file for more info.
+OcrKing is available under the MIT license. See the LICENSE file for more info.
