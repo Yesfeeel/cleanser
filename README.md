@@ -1,6 +1,6 @@
 ![alt_tag](https://raw.githubusercontent.com/apasccon/OcrKing/master/Example/OcrKing/OcrKing.png)
 
-# OcrKing
+# cleanser
 
 [![Version](https://img.shields.io/cocoapods/v/OcrKing.svg?style=flat)](http://cocoapods.org/pods/OcrKing)
 [![License](https://img.shields.io/cocoapods/l/OcrKing.svg?style=flat)](http://cocoapods.org/pods/OcrKing)
