@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "950EB4A661B9872B61B7633048F02CC8"
+               BlueprintIdentifier = "BFAF6D30694C1DB8654DFF52BF9F5268"
                BuildableName = "Pods_SearchTextField_Example.framework"
                BlueprintName = "Pods-SearchTextField_Example"
                ReferencedContainer = "container:Pods.xcodeproj">
@@ -45,7 +45,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "950EB4A661B9872B61B7633048F02CC8"
+            BlueprintIdentifier = "BFAF6D30694C1DB8654DFF52BF9F5268"
             BuildableName = "Pods_SearchTextField_Example.framework"
             BlueprintName = "Pods-SearchTextField_Example"
             ReferencedContainer = "container:Pods.xcodeproj">
